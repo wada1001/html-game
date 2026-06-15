@@ -1,0 +1,56 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+body {
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 🎨 背景画像 */
+    background-image: url("../assets/images/backgroud.png");
+    background-repeat: no-repeat;
+
+    /* ↓ 塔の下を基準に表示（重要） */
+    background-position: center bottom;
+
+    /* ↓ 縦フィット（アスペクト比維持） */
+    background-size: auto 100%;
+
+    background-color: black;
+
+    /* ↓ 雰囲気アップ（任意） */
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+canvas {
+    background: black;
+
+    /* ドットゲーム必須 */
+    image-rendering: pixelated;
+
+    /* 背景より前に出す */
+    position: relative;
+    z-index: 1;
+
+    /* ちょい見た目強化 */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
